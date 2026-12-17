@@ -1,12 +1,31 @@
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
+/* ── 배경: 색상 3세트를 아주 느리게 오감 ── */
+@property --c1 { syntax:'<color>'; inherits:false; initial-value:#8fb4f1 }
+@property --c2 { syntax:'<color>'; inherits:false; initial-value:#9ab2f1 }
+@property --c3 { syntax:'<color>'; inherits:false; initial-value:#e2defe }
+html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+body{font-family:"DM Sans",system-ui,sans-serif;color:#fff;touch-action:none;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(175deg,var(--c1) 0%,var(--c2) 58%,var(--c3) 100%);
+  animation:sky 24s ease-in-out infinite}
+@keyframes sky{
+  0%,100%{--c1:#8fb4f1;--c2:#9ab2f1;--c3:#e2defe}  /* 하늘색 */
+  25%    {--c1:#a99cf0;--c2:#c8a8ee;--c3:#fbd9ee}  /* 라벤더 핑크 */
+  50%    {--c1:#e79fcb;--c2:#f2b4c4;--c3:#ffe3d6}  /* 핑크 피치 */
+  75%    {--c1:#79bfe6;--c2:#98cdea;--c3:#dcf3f1}  /* 민트 블루 */
 }
-
-body {
-  word-break: keep-all;
-  margin: 0;
-  background: red;
+#stage{position:absolute;left:50%;top:50%;transform-origin:0 0}
+.b{position:absolute;pointer-events:none;will-change:transform}
+.t{position:absolute;z-index:20;pointer-events:none;line-height:1.14;white-space:nowrap}
+#title span{display:inline-block;transform:scaleY(1.25)}  /* 제목 세로 비율: 숫자가 클수록 길어짐 */
+#title i{display:inline-block;font-style:normal;transform-origin:50% 80%;will-change:transform}
+.r{text-align:right}.c{text-align:center}
+.bold{font-weight:700}.it{font-style:italic}
+#title{font-family:"Syne","DM Sans",sans-serif;font-weight:800;line-height:.92;letter-spacing:-.055em;text-transform:uppercase;width:100%;white-space:nowrap;padding:0 18px}
+.t{ text-shadow:0 1px 10px rgba(70,75,140,.08); }
+@media (max-width: 600px){
+  .t{line-height:1.18}
+  #title{letter-spacing:-.065em}
+}
+@media (prefers-reduced-motion: reduce){
+  body{animation:none}
 }
